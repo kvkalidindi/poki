@@ -11,6 +11,7 @@ Build numbers correspond to the GitHub Actions run number or commit count of the
 ## [Unreleased]
 
 ### Security
+- Builds from this fork take updates only from `kvkalidindi/poki`: the original project's release catalog and GitHub releases are no longer read.
 - Poki Setup no longer follows links inside an IPA while unpacking it: an archive whose entries run through a link, or whose link points outside the unpacked folder, is refused.
 - The pairing record Poki Setup offers by QR code is served once; later requests for it are refused.
 - Payments and deletions labelled in Japanese, Korean, Spanish, Turkish, German or French now wait for your confirmation, as English and Chinese ones do.

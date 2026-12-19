@@ -11,7 +11,8 @@ import { promisify } from 'node:util';
 import { releaseCatalog, downloadCatalogAsset, ReleaseUnavailable } from './release-catalog.mjs';
 
 const exec = promisify(execFile);
-export const REPO = 'JosssphZhou/poki';
+// This fork's own releases: nothing is downloaded from the project it was forked from.
+export const REPO = 'kvkalidindi/poki';
 // Poki's Developer ID teams. Poki Setup 0.2.2 and earlier were signed by Q64ZL36CJN; releases from 0.2.3
 // on are signed by ANVS3UQK9W (Developer ID Application: YIQI XIE). Keep the old team while 0.2.2 is out there.
 export const TEAM_IDS = ['ANVS3UQK9W', 'Q64ZL36CJN'];

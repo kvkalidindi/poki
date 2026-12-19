@@ -4,6 +4,8 @@ Poki, Poki Setup and the checkout installer use Beta. Saved preferences for othe
 
 ## Configuration
 
+**This fork (`kvkalidindi/poki`) leaves both fields of `config/release-source.json` empty and reads releases from its own GitHub repository only.** The rest of this page describes the signed catalog as the original project runs it.
+
 `config/release-source.json` contains the production catalog address at `https://releases.poki.bot/catalog.json` and its 32-byte Ed25519 public key encoded as hexadecimal. A build with both fields empty reports that R2 is not configured and uses GitHub. An unavailable catalog also uses GitHub, so provisioning the address alone does not mean a migration release has been published.
 
 The production catalog address and verification public key belong in this repository file so reviewers can inspect the trust configuration with the code. Rust embeds the file at build time. The Node installer reads it at runtime. Environment variables do not override either value.

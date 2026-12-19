@@ -6,7 +6,9 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::path::PathBuf;
 
-pub const DEFAULT_REPO: &str = "JosssphZhou/poki";
+/// This fork takes releases from its own GitHub repository only, never from the project it was
+/// forked from (config/release-source.json is empty, so no other catalog is read either).
+pub const DEFAULT_REPO: &str = "kvkalidindi/poki";
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
