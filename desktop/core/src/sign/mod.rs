@@ -253,24 +253,40 @@ pub fn package_app(app_dir: &Path, out: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Unpacks `archive` under `into`. Nothing is written outside `into`: an entry whose path runs
+/// through a link is refused, and so is a link whose target is absolute or climbs out of the
+/// folder (an archive can carry a link and then a file "inside" it).
 pub fn unzip(archive: &Path, into: &Path) -> Result<()> {
     let file = std::fs::File::open(archive)?;
     let mut zip = zip::ZipArchive::new(file).map_err(|e| Error::Sign(format!("not a zip: {e}")))?;
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i).map_err(|e| Error::Sign(e.to_string()))?;
         let Some(rel) = entry.enclosed_name() else { continue };
-        let out = into.join(rel);
+        let out = into.join(&rel);
         if entry.is_dir() {
+            if runs_through_link(into, &rel, true) {
+                return Err(Error::Sign(format!("the archive writes through a link at {}", rel.display())));
+            }
             std::fs::create_dir_all(&out)?;
             continue;
         }
+        if runs_through_link(into, &rel, false) {
+            return Err(Error::Sign(format!("the archive writes through a link at {}", rel.display())));
+        }
         if let Some(parent) = out.parent() {
             std::fs::create_dir_all(parent)?;
+        }
+        // A link an earlier entry left under this name is replaced, never followed.
+        if std::fs::symlink_metadata(&out).map(|m| m.file_type().is_symlink()).unwrap_or(false) {
+            std::fs::remove_file(&out)?;
         }
         #[cfg(unix)]
         if entry.unix_mode().map(|m| m & 0o170000 == 0o120000).unwrap_or(false) {
             let mut target = String::new();
             std::io::Read::read_to_string(&mut entry, &mut target)?;
+            if !link_stays_inside(&rel, &target) {
+                return Err(Error::Sign(format!("the archive has a link that leaves its folder at {}", rel.display())));
+            }
             let _ = std::fs::remove_file(&out);
             std::os::unix::fs::symlink(target, &out)?;
             continue;
@@ -284,6 +300,41 @@ pub fn unzip(archive: &Path, into: &Path) -> Result<()> {
         }
     }
     Ok(())
+}
+
+/// Whether a folder on the way to `rel` under `root` (and `rel` itself with `whole`) is a link.
+fn runs_through_link(root: &Path, rel: &Path, whole: bool) -> bool {
+    let mut at = root.to_path_buf();
+    let parts: Vec<_> = rel.components().collect();
+    let upto = if whole { parts.len() } else { parts.len().saturating_sub(1) };
+    for part in &parts[..upto] {
+        at.push(part);
+        if std::fs::symlink_metadata(&at).map(|m| m.file_type().is_symlink()).unwrap_or(false) {
+            return true;
+        }
+    }
+    false
+}
+
+/// Whether a link stored at `rel` with this target still points inside the unpacked folder.
+#[cfg(unix)]
+fn link_stays_inside(rel: &Path, target: &str) -> bool {
+    use std::path::Component;
+    let mut depth = rel.parent().map(|p| p.components().filter(|c| matches!(c, Component::Normal(_))).count()).unwrap_or(0);
+    for part in Path::new(target).components() {
+        match part {
+            Component::Normal(_) => depth += 1,
+            Component::CurDir => {}
+            Component::ParentDir => {
+                if depth == 0 {
+                    return false;
+                }
+                depth -= 1;
+            }
+            Component::RootDir | Component::Prefix(_) => return false,
+        }
+    }
+    true
 }
 
 /// Reads the entitlements the app was built with from Poki-signing.zip (`<edition>/<Name>.entitlements`).
@@ -390,6 +441,45 @@ mod tests {
 
     /// A fake IPA with an app, a widget and a packet tunnel: ids are rewritten, the tunnel goes,
     /// and the result zips back with the same layout.
+    /// A link in the archive must not let a later entry, or the link itself, reach outside.
+    #[cfg(unix)]
+    #[test]
+    fn unzip_refuses_links_that_leave_the_folder() {
+        use std::io::Write;
+        let dir = tempfile::tempdir().unwrap();
+        let outside = dir.path().join("outside");
+        std::fs::create_dir_all(&outside).unwrap();
+        let build = |name: &str, entries: &[(&str, Option<&str>)]| {
+            let archive = dir.path().join(name);
+            let mut z = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            let o = zip::write::SimpleFileOptions::default();
+            for (path, link) in entries {
+                match link {
+                    Some(target) => z.add_symlink(path.to_string(), target.to_string(), o).unwrap(),
+                    None => {
+                        z.start_file(path.to_string(), o).unwrap();
+                        z.write_all(b"x").unwrap();
+                    }
+                }
+            }
+            z.finish().unwrap();
+            archive
+        };
+        let absolute = outside.to_string_lossy().to_string();
+        for (n, target) in [absolute.as_str(), "../../outside", "inner"].into_iter().enumerate() {
+            let archive = build(&format!("bad{n}.zip"), &[("Payload/inner/keep", None), ("Payload/x", Some(target)), ("Payload/x/planted", None)]);
+            let into = dir.path().join(format!("work{n}"));
+            assert!(unzip(&archive, &into).is_err(), "{target}");
+            assert!(!outside.join("planted").exists(), "{target}");
+            assert!(!into.join("Payload/inner/planted").exists(), "{target}");
+        }
+        // A link that stays inside still unpacks.
+        let archive = build("good.zip", &[("Payload/a/real", None), ("Payload/a/link", Some("real"))]);
+        let into = dir.path().join("good");
+        unzip(&archive, &into).unwrap();
+        assert_eq!(std::fs::read_link(into.join("Payload/a/link")).unwrap(), std::path::PathBuf::from("real"));
+    }
+
     #[test]
     fn unpack_rewrites_and_drops_tunnel() {
         let dir = tempfile::tempdir().unwrap();

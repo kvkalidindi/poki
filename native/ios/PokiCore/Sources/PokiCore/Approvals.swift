@@ -4,10 +4,22 @@ import Foundation
 /// phrases, case-insensitively, in the label, value or identifier of the element an action touches: at
 /// the start of the text, anywhere in a short one, or anywhere on an action button. A name inside a
 /// longer text is not an action (seen on the phone: "Contact photo for Best Buy" was taken for a payment).
+///
+/// The payment, deletion, cancel and confirmation words cover English, Chinese, Japanese, Korean,
+/// Spanish, Turkish, German and French. A control labelled in another language is not recognised by
+/// these lists; Wallet and the other `guardedApps` are held by bundle ID whatever the language.
 public struct SensitivityRules: Sendable, Equatable {
     public var secureFields = true
-    public var payments: [String] = ["pay", "payment", "buy", "purchase", "subscribe", "checkout", "place order", "transfer", "send money", "confirm payment", "apple pay", "支付", "付款", "购买", "订阅", "转账", "确认支付", "下单", "購買", "訂閱", "轉賬", "轉帳", "確認支付", "下單"]
-    public var deletions: [String] = ["delete", "remove", "erase", "reset", "delete all", "删除", "移除", "抹掉", "清空", "还原", "刪除", "還原"]
+    public var payments: [String] = ["pay", "payment", "buy", "purchase", "subscribe", "checkout", "place order", "transfer", "send money", "confirm payment", "apple pay", "支付", "付款", "购买", "订阅", "转账", "确认支付", "下单", "購買", "訂閱", "轉賬", "轉帳", "確認支付", "下單",
+                                    "購入", "支払", "注文を確定", "결제", "구매", "구독", "주문하기",
+                                    "pagar", "comprar", "suscribirse", "realizar pedido",
+                                    "satın al", "öde", "abone ol",
+                                    "kaufen", "bezahlen", "abonnieren",
+                                    "payer", "acheter", "commander", "s'abonner"]
+    public var deletions: [String] = ["delete", "remove", "erase", "reset", "delete all", "删除", "移除", "抹掉", "清空", "还原", "刪除", "還原",
+                                     "削除", "消去", "삭제", "제거",
+                                     "eliminar", "borrar", "quitar", "sil", "kaldır",
+                                     "löschen", "entfernen", "supprimer", "effacer"]
     public var sending: [String] = ["send", "post", "reply", "发送", "回复", "发布", "發送", "回覆", "發布"]
     /// Apps where every input needs approval (banking, wallets).
     public var guardedApps: [String] = ["com.apple.Passbook"]
@@ -49,9 +61,13 @@ public struct SensitivityRules: Sendable, Equatable {
     private static let contextContainerTokens = ["contextmenu", "actionsheet", "confirmationdialog", "alertdialog"]
     private static let cancelLabels: Set<String> = [
         "cancel", "取消", "暂不", "不删除", "保留", "keep", "don't delete", "dont delete", "not now",
+        "キャンセル", "취소", "cancelar", "iptal", "vazgeç", "abbrechen", "annuler",
     ]
     private static let confirmationPromptTokens = [
         "？", "?", "确认", "确定", "是否", "无法恢复", "永久", "confirm", "sure", "cannot be undone", "permanently", "irreversible",
+        "確認", "よろしいですか", "取り消せません", "확인", "하시겠습니까", "되돌릴 수 없",
+        "confirmar", "seguro", "no se puede deshacer", "emin misiniz", "geri alınamaz",
+        "bestätigen", "sicher", "rückgängig", "confirmer", "irréversible",
     ]
 
     private static func containsCJK(_ text: String) -> Bool {

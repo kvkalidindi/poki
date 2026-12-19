@@ -678,7 +678,14 @@ const readJSON = async req => {
 const readBody = req => new Promise((resolve, reject) => {
   let data = '';
   req.setEncoding('utf8');
-  req.on('data', chunk => { data += chunk; if (data.length > 65536) reject(new Error('body too large')); });
+  // Past the limit nothing more is kept: the rest of the upload is read and thrown away, so a large
+  // body cannot grow this process's memory while the 413 goes back.
+  let over = false;
+  req.on('data', chunk => {
+    if (over) return;
+    data += chunk;
+    if (data.length > 65536) { over = true; data = ''; reject(Object.assign(new Error('body too large'), { status: 413 })); }
+  });
   req.on('end', () => resolve(data));
   req.on('error', reject);
 });

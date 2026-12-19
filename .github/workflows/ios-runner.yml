@@ -52,11 +52,15 @@ jobs:
         run: native/ios-runner/host/install.sh "$PRODUCTS/$RUNNER" iphoneos
 
       - name: Version (the same version and build number as Poki in a release)
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_BUILD: ${{ inputs.build }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
-          VERSION="${{ inputs.version }}"; BUILD="${{ inputs.build }}"
+          VERSION="$INPUT_VERSION"; BUILD="$INPUT_BUILD"
           [ -n "$VERSION" ] || VERSION=$(cat native/ios-app/VERSION 2>/dev/null || echo 0.2.0)
-          [ -n "$BUILD" ] || BUILD="${{ github.run_number }}"
+          [ -n "$BUILD" ] || BUILD="$RUN_NUMBER"
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$PRODUCTS/$RUNNER/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$PRODUCTS/$RUNNER/Info.plist"
           echo "Poki Runner $VERSION ($BUILD)"

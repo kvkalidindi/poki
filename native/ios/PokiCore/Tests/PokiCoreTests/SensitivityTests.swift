@@ -37,6 +37,31 @@ final class SensitivityTests: XCTestCase {
         )
     }
 
+    /// Payments and deletions are held in the other languages Poki is documented in, not only in
+    /// English and Chinese. Before these words were listed, each of these labels returned nil.
+    func testPaymentsAndDeletionsInOtherLanguagesRequireApproval() {
+        for label in ["購入する", "お支払いへ進む", "注文を確定する", "결제하기", "구매", "구독",
+                      "Pagar ahora", "Comprar", "Suscribirse", "Satın Al", "Öde", "Abone Ol",
+                      "Jetzt kaufen", "Bezahlen", "Abonnieren", "Payer", "Acheter", "S'abonner"] {
+            XCTAssertNotNil(reason(label), label)
+            XCTAssertEqual(reason(label)?.hasPrefix("a payment"), true, label)
+        }
+        let alert = Element(type: "Alert", label: nil, value: nil, identifier: nil,
+                            frame: Rect(x: 40, y: 300, width: 310, height: 180), depth: 1, node: 2, end: 3)
+        for label in ["削除", "삭제", "Eliminar", "Borrar", "Sil", "Kaldır", "Löschen", "Supprimer"] {
+            let button = Element(type: "Button", label: label, value: nil, identifier: nil,
+                                 frame: Rect(x: 56, y: 420, width: 278, height: 44), depth: 2, node: 3, end: 3)
+            let why = SensitivityRules().reason(
+                touching: button, typing: false,
+                app: Foreground(bundleID: "com.apple.mobilemail", name: "Mail"),
+                secureOnScreen: false, in: [alert, button])
+            XCTAssertEqual(why?.hasPrefix("deleting"), true, label)
+        }
+        // A word inside a longer description is still not an action.
+        XCTAssertNil(reason("El cliente decidió comprar la casa el año pasado", type: "StaticText"))
+        XCTAssertNil(reason("Wir wollen morgen zusammen ein neues Auto kaufen gehen", type: "StaticText"))
+    }
+
     func testTraditionalChineseActionsRequireApproval() {
         for label in ["購買", "訂閱", "轉賬", "轉帳", "發送", "回覆", "發布", "撥打"] {
             XCTAssertNotNil(reason(label), label)

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Installs Poki on an iPhone through Poki Setup without its window. Agents follow skills/install-poki/SKILL.md.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -116,7 +116,12 @@ const dryRun = opts['dry-run'];
 const state = resolve(opts.state ?? join(defaultStateDir(), dryRun ? 'dry-run' : ''));
 const appDir = opts['app-dir'] ? resolve(opts['app-dir']) : dryRun ? join(state, 'app') : undefined;
 const setupHome = opts['setup-home'] ? resolve(opts['setup-home']) : dryRun ? join(state, 'setup-home') : undefined;
-if (!opts['update-only']) await mkdir(join(state, 'inbox'), { recursive: true });
+// The state folder holds the Apple sign-in code on its way in, the run record and the helper's log:
+// for this account only, also when an earlier run made it with the default mode.
+if (!opts['update-only']) {
+  await mkdir(join(state, 'inbox'), { recursive: true, mode: 0o700 });
+  if (process.platform !== 'win32') for (const dir of [state, join(state, 'inbox')]) await chmod(dir, 0o700).catch(() => {});
+}
 
 // The Apple code is single-use but still a credential: it is read from a hidden prompt or stdin,
 // never from argv, where ps and shell history would show it.

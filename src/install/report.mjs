@@ -106,7 +106,7 @@ export async function diagnose({ state, noDevice, bridge, appDir, setupHome }) {
   const bundle = redactValue(raw, known);
   bundle.removed = 'UDIDs, ECIDs, serials, device names, Apple Account emails, team names and ids, bundle ids, the Mac name, tokens, keys, passwords, pairing records, relay addresses, IP addresses and the macOS user name';
   const text = `${JSON.stringify(bundle, null, 2)}\n`;
-  await writeFile(join(state, 'diagnostics.json'), text);
+  await writeFile(join(state, 'diagnostics.json'), text, { mode: 0o600 });
   return { bundle, text };
 }
 
@@ -137,7 +137,7 @@ export async function issueDraft({ state }) {
     '',
   ].join('\n');
   const draftFile = join(state, 'issue-draft.md');
-  await writeFile(draftFile, body);
+  await writeFile(draftFile, body, { mode: 0o600 });
   const command = `gh issue create --repo JosssphZhou/poki --title ${JSON.stringify(title)} --body-file ${JSON.stringify(draftFile)} --label type:bug --label area:install`;
   return { title, body, draftFile, command };
 }
