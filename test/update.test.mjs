@@ -9,9 +9,9 @@ import { root } from '../src/config.mjs';
 import { fixture, value } from './fixture.mjs';
 
 const exec = promisify(execFile);
-const release = { tag_name: 'v0.2.0', body: 'Updates are now available. More details follow.', html_url: 'https://github.com/JosssphZhou/poki/releases/tag/v0.2.0', draft: false, prerelease: false };
+const release = { tag_name: 'v0.2.0', body: 'Updates are now available. More details follow.', html_url: 'https://github.com/kvkalidindi/poki/releases/tag/v0.2.0', draft: false, prerelease: false };
 // GitHub's Latest can be an app release; Poki MCP's own releases are the vX.Y.Z tags.
-const api = 'https://api.github.com/repos/JosssphZhou/poki';
+const api = 'https://api.github.com/repos/kvkalidindi/poki';
 const github = {
   [`${api}/releases/latest`]: { tag_name: 'app-0.4.0-beta.1', body: 'Poki app Beta.', draft: false, prerelease: false },
   [`${api}/git/matching-refs/tags/v`]: ['v0.1.0', 'v0.2.0', 'v0.2.1-rc.1'].map(tag => ({ ref: `refs/tags/${tag}` })),
@@ -127,6 +127,6 @@ test('poki update fast-forwards a clean main checkout and preserves dirty or non
   await mkdir(packaged); await cp(join(installed, 'src'), join(packaged, 'src'), { recursive: true });
   await cp(join(installed, 'package.json'), join(packaged, 'package.json')); await copyCLI(packaged);
   const download = await cli(packaged, ['update']);
-  assert.equal(download.code, 0, download.stderr); assert.match(download.stdout, /poki-vX\.Y\.Z-macos-arm64\.tar\.gz[\s\S]*https:\/\/github.com\/JosssphZhou\/poki\/releases\n/); assert.doesNotMatch(download.stdout, /releases\/latest/);
+  assert.equal(download.code, 0, download.stderr); assert.match(download.stdout, /poki-vX\.Y\.Z-macos-arm64\.tar\.gz[\s\S]*https:\/\/github.com\/kvkalidindi\/poki\/releases\n/); assert.doesNotMatch(download.stdout, /releases\/latest/);
   t.diagnostic(`$ poki update (prebuilt package)\n${download.stdout}`);
 });
