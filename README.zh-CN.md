@@ -5,7 +5,7 @@
 <h3 align="center">复制这段话，发给你的编码智能体</h3>
 
 ```text
-从 https://github.com/JosssphZhou/poki 把 Poki 安装到我的 iPhone 上
+从 https://github.com/kvkalidindi/poki 把 Poki 安装到我的 iPhone 上
 ```
 
 <p align="center"><sub>先用 USB 数据线连接并解锁 iPhone，免费 Apple 账户即可。</sub></p>
@@ -55,10 +55,10 @@ Poki 是开源的 iPhone agent，能替你操作整台 iPhone。Poki 应用直�
 1. **通过 Mac 或 Windows 电脑完成一次安装。** 用 USB 数据线连接并解锁 iPhone（免费 Apple 账户即可），然后把下面这段话发给你的编码智能体（如 Claude Code 或 Codex）：
 
    ```text
-   从 https://github.com/JosssphZhou/poki 把 Poki 安装到我的 iPhone 上
+   从 https://github.com/kvkalidindi/poki 把 Poki 安装到我的 iPhone 上
    ```
 
-   也可以从 [GitHub Releases](https://github.com/JosssphZhou/poki/releases/tag/desktop-v0.2.11) 下载 macOS 版（`.dmg`）或 Windows 版（`.exe`）Poki Setup，按窗口提示操作。
+   也可以从 [GitHub Releases](https://github.com/kvkalidindi/poki/releases) 下载 macOS 版（`.dmg`）或 Windows 版（`.exe`）Poki Setup，按窗口提示操作。
 2. **完成连接并配置模型账户。** 按 iOS 提示点「信任」、开启开发者模式和自动化模式，配置将 `10.7.0.1` 路由回本机的外部代理通道（如免费的 LocalDevVPN），再用 ChatGPT Plus 或 Pro 登录，或填入 Anthropic、OpenAI、Gemini、DeepSeek、OpenRouter、OpenCode Go 的 API 密钥，或接入 OpenAI 兼容服务。
 3. **试跑第一个任务。** 打开 Poki 并发送：
 

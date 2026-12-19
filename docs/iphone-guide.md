@@ -29,7 +29,7 @@ For installation without Local Connection, use [Poki Setup](#with-poki-setup) be
 Tell your agent, such as Claude Code or Codex:
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 The agent follows the [install-poki skill](../skills/install-poki/SKILL.md) and runs `bin/install-iphone.mjs`, which does every step it can by itself. You only do what iOS asks of you: type your Apple Account into a Poki Setup window on the Mac, tap Trust and turn on Developer Mode on the iPhone, trust the developer, and open Poki. When Poki first opens it asks for Automation Mode: tap Continue and enter the iPhone passcode. If you cancel, turn Poki on again to be asked again. The agent tells you each step in a sentence when it comes up. A free Apple Account works.
@@ -42,7 +42,7 @@ If GitHub answers 403 or 429 while the installer reads Poki's releases, it is us
 
 ### With Poki Setup
 
-Download Poki Setup for macOS (`.dmg`) or Windows (`.exe`, contributed by [ZhehanZhang](https://github.com/ZhehanZhang)) from the newest [Beta release](https://github.com/JosssphZhou/poki/releases) that includes the installer, then follow its window. See [Poki Setup](../desktop/README.md) for the steps.
+Download Poki Setup for macOS (`.dmg`) or Windows (`.exe`, contributed by [ZhehanZhang](https://github.com/ZhehanZhang)) from the newest [Beta release](https://github.com/kvkalidindi/poki/releases) that includes the installer, then follow its window. See [Poki Setup](../desktop/README.md) for the steps.
 
 Connect by USB, unlock the phone, tap Trust and follow the Developer Mode and signing prompts. **VPN & Device Management** is where iOS lets you trust the developer. You do not need to install a VPN. On a Mac with Node.js 24 or later, an agent can run `node bin/install-iphone.mjs run --install-only --json` from this checkout for a first install. This skips model transfer, the Local Connection check and relay setup. An installed app is not proof that Poki can control other apps.
 

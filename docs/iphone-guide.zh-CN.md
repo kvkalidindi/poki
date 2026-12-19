@@ -29,7 +29,7 @@ iPhone App 使用你自备的模型账号，电脑上编码智能体的订阅不
 把下面这段发给 Claude Code、Codex 等智能体：
 
 ```text
-从 https://github.com/JosssphZhou/poki 把 Poki 安装到我的 iPhone 上
+从 https://github.com/kvkalidindi/poki 把 Poki 安装到我的 iPhone 上
 ```
 
 智能体会按 [install-poki 技能](../skills/install-poki/SKILL.md)运行 `bin/install-iphone.mjs`，完成能自动处理的步骤。你只需处理 iOS 要求本人完成的操作：在 Mac 上的 Poki Setup 窗口输入 Apple 账户，在 iPhone 上点「信任」、开启开发者模式、信任开发者，然后打开 Poki。首次打开会请求开启自动化模式，点「继续」并输入 iPhone 密码即可。如果取消，重新开启 Poki 后会再次询问。每一步需要你操作时，智能体都会说明。免费 Apple 账户也能用。
@@ -42,7 +42,7 @@ iPhone App 使用你自备的模型账号，电脑上编码智能体的订阅不
 
 ### 使用 Poki Setup 安装
 
-从包含安装器的最新 [Beta 发布](https://github.com/JosssphZhou/poki/releases)下载 macOS 版 Poki Setup（`.dmg`）或 Windows 版（`.exe`，由 [ZhehanZhang](https://github.com/ZhehanZhang) 贡献），然后按窗口提示操作。详细步骤见 [Poki Setup](../desktop/README.md)。
+从包含安装器的最新 [Beta 发布](https://github.com/kvkalidindi/poki/releases)下载 macOS 版 Poki Setup（`.dmg`）或 Windows 版（`.exe`，由 [ZhehanZhang](https://github.com/ZhehanZhang) 贡献），然后按窗口提示操作。详细步骤见 [Poki Setup](../desktop/README.md)。
 
 ### 运行第一个任务
 

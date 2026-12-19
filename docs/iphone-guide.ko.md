@@ -29,7 +29,7 @@ iPhone 앱에는 본인의 모델 계정이 필요합니다. 코딩 에이전트
 Claude Code나 Codex 같은 에이전트에게 다음과 같이 요청하세요.
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 에이전트는 [install-poki 스킬](../skills/install-poki/SKILL.md)에 따라 `bin/install-iphone.mjs`를 실행해 자동화할 수 있는 단계를 처리합니다. 사용자는 Mac의 Poki Setup 창에서 Apple 계정 입력, iPhone에서 신뢰 선택, 개발자 모드 활성화, 개발자 신뢰, Poki 실행을 직접 합니다. 처음 열 때 자동화 모드를 요청하면 계속을 누르고 iPhone 암호를 입력하세요. 취소했다면 Poki를 다시 켜면 요청이 다시 표시됩니다. 직접 해야 할 단계마다 에이전트가 안내합니다. 무료 Apple 계정도 사용할 수 있습니다.
@@ -42,7 +42,7 @@ Node.js 24가 없거나 Windows를 사용하나요? Poki Setup을 설치하면 �
 
 ### Poki Setup으로 설치하기
 
-설치 파일이 포함된 최신 [Beta 릴리스](https://github.com/JosssphZhou/poki/releases)에서 macOS용 Poki Setup(`.dmg`) 또는 Windows용(`.exe`, [ZhehanZhang](https://github.com/ZhehanZhang) 기여)을 내려받아 안내를 따르세요. 자세한 단계는 [Poki Setup](../desktop/README.md)을 참고하세요.
+설치 파일이 포함된 최신 [Beta 릴리스](https://github.com/kvkalidindi/poki/releases)에서 macOS용 Poki Setup(`.dmg`) 또는 Windows용(`.exe`, [ZhehanZhang](https://github.com/ZhehanZhang) 기여)을 내려받아 안내를 따르세요. 자세한 단계는 [Poki Setup](../desktop/README.md)을 참고하세요.
 
 ### 첫 작업 실행하기
 

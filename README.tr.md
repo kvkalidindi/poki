@@ -5,7 +5,7 @@
 <h3 align="center">Bu istemi kopyalayıp kodlama ajanınıza gönderin</h3>
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 <p align="center"><sub>Önce iPhone'unuzu USB ile bağlayın ve kilidini açın. Ücretsiz bir Apple Hesabı yeterlidir.</sub></p>
@@ -55,10 +55,10 @@ Poki, tüm iPhone'unuzu sizin yerinize kullanan açık kaynaklı bir iPhone ajan
 1. **Mac veya Windows PC'den bir kez kurun.** iPhone'unuzu USB üzerinden bağlayıp kilidini açın (ücretsiz bir Apple Hesabı yeterlidir), ardından Claude Code veya Codex gibi kodlama ajanınıza şunu söyleyin:
 
    ```text
-   Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+   Install Poki on my iPhone from https://github.com/kvkalidindi/poki
    ```
 
-   Veya macOS (`.dmg`) ya da Windows (`.exe`) için [Poki Setup](https://github.com/JosssphZhou/poki/releases/tag/desktop-v0.2.11) uygulamasını indirip penceredeki adımları izleyin.
+   Veya macOS (`.dmg`) ya da Windows (`.exe`) için [Poki Setup](https://github.com/kvkalidindi/poki/releases) uygulamasını indirip penceredeki adımları izleyin.
 2. **Bağlanın ve model hesabınızı ekleyin.** **Güven (Trust)** seçeneğini onaylayın, iOS istediğinde Geliştirici Modunu (Developer Mode) ve Otomasyon Modunu (Automation Mode) açın, `10.7.0.1` adresini iPhone'unuza geri yönlendiren harici bir bağlantı (ücretsiz LocalDevVPN gibi) kurun ve ChatGPT Plus veya Pro ile giriş yapın ya da bir API anahtarı (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter, OpenCode Go veya OpenAI uyumlu bir sunucu) yapıştırın.
 3. **İlk görevinizi çalıştırın.** Poki'yi açın ve şunu gönderin:
 
