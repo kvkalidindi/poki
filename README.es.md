@@ -7,7 +7,7 @@
 <h3 align="center">Copia este prompt y envíaselo a tu agente de código</h3>
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 <p align="center"><sub>Primero conecta tu iPhone por USB y desbloquéalo. Una cuenta de Apple gratuita sirve.</sub></p>
@@ -57,10 +57,10 @@ Poki es un agente de código abierto para iPhone que opera todo tu iPhone por ti
 1. **Instala una vez desde un Mac o PC con Windows.** Conecta y desbloquea tu iPhone por USB (sirve una cuenta gratuita de Apple) y envía a tu agente de código, como Claude Code o Codex:
 
    ```text
-   Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+   Install Poki on my iPhone from https://github.com/kvkalidindi/poki
    ```
 
-   También puedes descargar [Poki Setup](https://github.com/JosssphZhou/poki/releases/tag/desktop-v0.2.11) para macOS (`.dmg`) o Windows (`.exe`) y seguir la ventana.
+   También puedes descargar [Poki Setup](https://github.com/kvkalidindi/poki/releases) para macOS (`.dmg`) o Windows (`.exe`) y seguir la ventana.
 2. **Conecta y añade tu cuenta de modelo.** Acepta **Confiar**, activa el Modo desarrollador y el Modo de automatización cuando iOS lo pida, configura una conexión externa que enrute `10.7.0.1` al propio iPhone (como LocalDevVPN, gratuita) e inicia sesión con ChatGPT Plus o Pro, o pega una clave API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter, OpenCode Go o un servidor compatible con OpenAI).
 3. **Ejecuta tu primera tarea.** Abre Poki y envía:
 

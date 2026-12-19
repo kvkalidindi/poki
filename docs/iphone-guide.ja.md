@@ -29,7 +29,7 @@ iPhone アプリには自分のモデルアカウントを使います。コー�
 Claude Code や Codex などのエージェントに、次のように伝えます。
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 エージェントは [install-poki スキル](../skills/install-poki/SKILL.md)に従い、`bin/install-iphone.mjs` で自動化できる手順を進めます。あなたが行うのは、Mac の Poki Setup 画面での Apple Account 入力、iPhone での「信頼」、デベロッパモードの有効化、開発者の信頼、Poki の起動です。初回起動でオートメーションモードを求められたら「続ける」をタップし、iPhone のパスコードを入力します。キャンセルした場合は、Poki を再び有効にすると確認が表示されます。操作が必要になるたびに、エージェントが案内します。無料の Apple Account も使えます。
@@ -42,7 +42,7 @@ Node.js 24 がない場合や Windows でも、Poki Setup をインストール�
 
 ### Poki Setup を使う
 
-インストーラを含む最新の [Beta リリース](https://github.com/JosssphZhou/poki/releases)から macOS 版（`.dmg`）または Windows 版（`.exe`、[ZhehanZhang](https://github.com/ZhehanZhang) が提供）の Poki Setup をダウンロードし、画面の案内に従ってください。詳しくは [Poki Setup](../desktop/README.md) をご覧ください。
+インストーラを含む最新の [Beta リリース](https://github.com/kvkalidindi/poki/releases)から macOS 版（`.dmg`）または Windows 版（`.exe`、[ZhehanZhang](https://github.com/ZhehanZhang) が提供）の Poki Setup をダウンロードし、画面の案内に従ってください。詳しくは [Poki Setup](../desktop/README.md) をご覧ください。
 
 ### 最初のタスクを実行する
 

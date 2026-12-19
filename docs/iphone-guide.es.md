@@ -29,7 +29,7 @@ Solo tienes que conectar y desbloquear el iPhone, iniciar sesión cuando se indi
 Dile a tu agente, por ejemplo Claude Code o Codex:
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 El agente sigue la [habilidad install-poki](../skills/install-poki/SKILL.md) y ejecuta `bin/install-iphone.mjs`, que automatiza los pasos posibles. Tú completas lo que iOS exige en persona: introducir tu cuenta de Apple en la ventana de Poki Setup del Mac, tocar Confiar en el iPhone, activar el modo de desarrollador, confiar en el desarrollador y abrir Poki. En el primer inicio, Poki pide activar el modo de automatización. Toca Continuar e introduce el código del iPhone. Si cancelas, vuelve a activar Poki para que lo pregunte de nuevo. El agente te indica qué hacer en cada paso. Una cuenta de Apple gratuita sirve.
@@ -42,7 +42,7 @@ Si GitHub devuelve 403 o 429 al consultar las versiones, suele haberse agotado e
 
 ### Con Poki Setup
 
-Descarga Poki Setup para macOS (`.dmg`) o Windows (`.exe`, aportado por [ZhehanZhang](https://github.com/ZhehanZhang)) de la [versión Beta](https://github.com/JosssphZhou/poki/releases) más reciente que incluya el instalador y sigue su ventana. Consulta los pasos en [Poki Setup](../desktop/README.md).
+Descarga Poki Setup para macOS (`.dmg`) o Windows (`.exe`, aportado por [ZhehanZhang](https://github.com/ZhehanZhang)) de la [versión Beta](https://github.com/kvkalidindi/poki/releases) más reciente que incluya el instalador y sigue su ventana. Consulta los pasos en [Poki Setup](../desktop/README.md).
 
 ### Ejecuta tu primera tarea
 

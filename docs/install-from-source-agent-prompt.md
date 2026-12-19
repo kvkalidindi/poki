@@ -9,7 +9,7 @@ Build Poki from source on my Mac and install it on my iPhone. Use the scripts/ph
 
 Ask once for the missing choices below. Reuse any answers I already gave you. Discover tool versions and device IDs yourself. If a choice depends on a check, tell me what you found before asking me to choose.
 
-- The Poki checkout to use, or where to clone https://github.com/JosssphZhou/poki.git. Use the revision I give you, or main for a new clone.
+- The Poki checkout to use, or where to clone https://github.com/kvkalidindi/poki.git. Use the revision I give you, or main for a new clone.
 - The iPhone to install on if more than one is connected. Ask whether this is a fresh install or an update of an existing source build.
 - My signing team and type: free Personal Team or paid Apple Developer Program. Ask for the team ID only if you cannot determine it in Xcode. For a paid team, ask whether I want the external connection or the built-in connection. Use the external connection by default.
 - My reverse-DNS bundle ID prefix for a fresh install, such as com.example. Use com.example.poki for the app and group.com.example.poki for the App Group. For an update, reuse the app's exact team, bundle ID, App Group, and build variant. Ask me to confirm any signing value you cannot verify before you install.

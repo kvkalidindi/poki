@@ -5,7 +5,7 @@ Poki MCP is the earlier way to use Poki: an agent on your Mac, such as Claude Co
 **Let your agent install it.** Copy this to your agent:
 
 ```text
-Install https://github.com/JosssphZhou/poki following docs/install-with-an-agent.md, including the MCP skill, and stop whenever you need me to act.
+Install https://github.com/kvkalidindi/poki following docs/install-with-an-agent.md, including the MCP skill, and stop whenever you need me to act.
 ```
 
 **Poki MCP.** Already using Claude Code, Codex, or another MCP client? Connect Poki MCP and use your own subscription. No extra model account needed.
@@ -13,7 +13,7 @@ Install https://github.com/JosssphZhou/poki following docs/install-with-an-agent
 Start the server and keep it running:
 
 ```sh
-git clone https://github.com/JosssphZhou/poki.git
+git clone https://github.com/kvkalidindi/poki.git
 cd poki
 ./bin/setup
 npm start

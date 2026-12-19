@@ -7,7 +7,7 @@
 <h3 align="center">이 프롬프트를 복사해 코딩 에이전트에게 보내세요</h3>
 
 ```text
-Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+Install Poki on my iPhone from https://github.com/kvkalidindi/poki
 ```
 
 <p align="center"><sub>먼저 USB로 iPhone을 연결하고 잠금을 해제하세요. 무료 Apple 계정이면 됩니다.</sub></p>
@@ -57,10 +57,10 @@ Poki는 사용자를 대신해 iPhone 전체를 조작하는 오픈소스 iPhone
 1. **Mac 또는 Windows PC에서 한 번 설치합니다.** USB 케이블로 iPhone을 연결하고 잠금을 해제한 뒤(무료 Apple 계정 가능), Claude Code나 Codex 같은 코딩 에이전트에게 아래 문장을 전달하세요.
 
    ```text
-   Install Poki on my iPhone from https://github.com/JosssphZhou/poki
+   Install Poki on my iPhone from https://github.com/kvkalidindi/poki
    ```
 
-   또는 [GitHub Releases](https://github.com/JosssphZhou/poki/releases/tag/desktop-v0.2.11)에서 macOS용(`.dmg`) 또는 Windows용(`.exe`) Poki Setup을 내려받아 안내를 따르세요.
+   또는 [GitHub Releases](https://github.com/kvkalidindi/poki/releases)에서 macOS용(`.dmg`) 또는 Windows용(`.exe`) Poki Setup을 내려받아 안내를 따르세요.
 2. **연결과 모델 계정을 설정합니다.** iOS 안내에 따라 신뢰, 개발자 모드, 자동화 모드를 켜고 `10.7.0.1`을 iPhone으로 라우팅하는 외부 연결(예: 무료 LocalDevVPN)을 설정합니다. 이어서 ChatGPT Plus/Pro로 로그인하거나 Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter, OpenCode Go API 키 또는 OpenAI 호환 서버를 등록하세요.
 3. **첫 작업을 실행합니다.** Poki를 열고 다음 메시지를 보냅니다.
 

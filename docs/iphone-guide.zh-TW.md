@@ -29,7 +29,7 @@ iPhone 應用程式使用你自備的模型帳號。電腦上編碼代理程式�
 把下面這段發給 Claude Code、Codex 等代理程式：
 
 ```text
-從 https://github.com/JosssphZhou/poki 把 Poki 安裝到我的 iPhone 上
+從 https://github.com/kvkalidindi/poki 把 Poki 安裝到我的 iPhone 上
 ```
 
 代理程式會按 [install-poki 技能](../skills/install-poki/SKILL.md) 執行 `bin/install-iphone.mjs`，完成能自動處理的步驟。你只需處理 iOS 要求本人完成的操作：在 Mac 上的 Poki Setup 視窗輸入 Apple 帳號，在 iPhone 上點「信任」、開啟開發者模式、信任開發者，然後開啟 Poki。首次開啟會請求開啟自動化模式，點「繼續」並輸入 iPhone 密碼即可。如果取消，重新開啟 Poki 後會再次詢問。每一步需要你操作時，代理程式都會說明。免費 Apple 帳號也能用。
@@ -42,7 +42,7 @@ iPhone 應用程式使用你自備的模型帳號。電腦上編碼代理程式�
 
 ### 使用 Poki Setup 安裝
 
-從包含安裝器的最新 [Beta 發布](https://github.com/JosssphZhou/poki/releases) 下載 macOS 版 Poki Setup（`.dmg`）或 Windows 版（`.exe`，由 [ZhehanZhang](https://github.com/ZhehanZhang) 貢獻），然後按視窗提示操作。詳細步驟見 [Poki Setup](../desktop/README.md)。
+從包含安裝器的最新 [Beta 發布](https://github.com/kvkalidindi/poki/releases) 下載 macOS 版 Poki Setup（`.dmg`）或 Windows 版（`.exe`，由 [ZhehanZhang](https://github.com/ZhehanZhang) 貢獻），然後按視窗提示操作。詳細步驟見 [Poki Setup](../desktop/README.md)。
 
 ### 執行第一個任務
 
