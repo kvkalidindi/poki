@@ -141,7 +141,7 @@ class Run {
     process.stdout.write(`${this.opts.json ? JSON.stringify(stamped) : format(stamped)}\n`);
   }
 
-  async save() { await writeFile(join(this.state, 'run.json'), `${JSON.stringify(this.record, null, 2)}\n`); }
+  async save() { await writeFile(join(this.state, 'run.json'), `${JSON.stringify(this.record, null, 2)}\n`, { mode: 0o600 }); }
 
   async load() {
     try {
@@ -554,7 +554,7 @@ class Run {
   }
 
   async go() {
-    await mkdir(this.inbox, { recursive: true });
+    await mkdir(this.inbox, { recursive: true, mode: 0o700 });
     await this.load();
     const installer = await installerVersion();
     this.record.installer = installer;

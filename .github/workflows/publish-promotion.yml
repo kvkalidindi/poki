@@ -54,7 +54,8 @@ jobs:
         run: python3 .github/scripts/promotion.py changelog
 
   verify-r2:
-    if: github.event_name == 'workflow_dispatch' && inputs.verify_r2 == true
+    # From main only: this job reads the R2 keys and the catalog signing key.
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_r2 == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

@@ -2,8 +2,8 @@
 //!
 //! Poki opens `poki://pairing?url=http://<host>:<port>/<file>&sha256=<hex>`, fetches the file,
 //! checks the digest and keeps it (lockdown pairing plist or RPPairing plist). Poki Setup serves
-//! the file from a tiny HTTP server for one fetch, shows the link as a QR code for the Camera, and
-//! also offers `poki://pairing?data=<base64url>` for a phone that cannot reach the computer.
+//! the file from a tiny HTTP server until it was fetched once (later requests get 404), shows the
+//! link as a QR code for the Camera, and also offers `poki://pairing?data=<base64url>` for a phone that cannot reach the computer.
 use crate::{Error, Result};
 use base64::Engine;
 use sha2::{Digest, Sha256};
@@ -58,7 +58,9 @@ pub fn inline_link(record: &[u8]) -> String {
     format!("poki://pairing?data={}", base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(record))
 }
 
-/// Serves `record` on a random port until it was fetched once or the server is dropped.
+/// Serves `record` on a random port until it was fetched once or the server is dropped. The record
+/// is a credential for the phone and travels in the clear on the local network, so a second request
+/// for it is refused even while the caller still holds the server.
 pub async fn serve(record: Vec<u8>) -> Result<Server> {
     let host = lan_address()?;
     let listener = TcpListener::bind((host, 0)).await?;
@@ -85,6 +87,7 @@ pub async fn serve(record: Vec<u8>) -> Result<Server> {
     let fetched = Arc::new(Notify::new());
     let (stop2, fetched2) = (stop.clone(), fetched.clone());
     let record = Arc::new(record);
+    let served = Arc::new(std::sync::atomic::AtomicBool::new(false));
     tokio::spawn(async move {
         loop {
             let (mut socket, _) = tokio::select! {
@@ -94,12 +97,14 @@ pub async fn serve(record: Vec<u8>) -> Result<Server> {
             let record = record.clone();
             let path = path.clone();
             let fetched = fetched2.clone();
+            let served = served.clone();
             tokio::spawn(async move {
                 let mut buf = [0u8; 2048];
                 let n = match tokio::time::timeout(Duration::from_secs(5), socket.read(&mut buf)).await { Ok(Ok(n)) => n, _ => return };
                 let head = String::from_utf8_lossy(&buf[..n]);
                 let line = head.lines().next().unwrap_or("");
-                let ok = line.starts_with("GET ") && line.split_whitespace().nth(1) == Some(path.as_str());
+                let ok = line.starts_with("GET ") && line.split_whitespace().nth(1) == Some(path.as_str())
+                    && !served.load(std::sync::atomic::Ordering::SeqCst);
                 let response = if ok {
                     let mut r = format!("HTTP/1.1 200 OK\r\nContent-Type: application/x-plist\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n", record.len()).into_bytes();
                     r.extend_from_slice(&record);
@@ -107,9 +112,10 @@ pub async fn serve(record: Vec<u8>) -> Result<Server> {
                 } else {
                     b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".to_vec()
                 };
-                let _ = socket.write_all(&response).await;
+                let sent = socket.write_all(&response).await.is_ok();
                 let _ = socket.shutdown().await;
-                if ok {
+                if ok && sent {
+                    served.store(true, std::sync::atomic::Ordering::SeqCst);
                     fetched.notify_waiters();
                 }
             });
@@ -149,5 +155,33 @@ mod tests {
         assert!(l.starts_with("poki://pairing?data="));
         assert_eq!(urlencode("http://10.0.0.2:1/a.plist"), "http%3A%2F%2F10.0.0.2%3A1%2Fa.plist");
         assert!(qr_svg("poki://pairing?x=1").unwrap().contains("<svg"));
+    }
+
+    /// The record is handed out once: a second request for the same path gets 404.
+    #[test]
+    fn the_record_is_served_once() {
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        rt.block_on(async {
+            let Ok(server) = serve(b"<plist/>".to_vec()).await else { return };
+            let path = server.handoff.url.splitn(4, '/').nth(3).map(|p| format!("/{p}")).unwrap();
+            let ask = || async {
+                let mut socket = tokio::net::TcpStream::connect((server.handoff.host.as_str(), server.handoff.port)).await.unwrap();
+                socket.write_all(format!("GET {path} HTTP/1.1\r\nHost: x\r\n\r\n").as_bytes()).await.unwrap();
+                let mut answer = Vec::new();
+                socket.read_to_end(&mut answer).await.unwrap();
+                String::from_utf8_lossy(&answer).to_string()
+            };
+            assert!(ask().await.starts_with("HTTP/1.1 200"));
+            // The server marks the record served just after it closes the first answer.
+            let mut second = String::new();
+            for _ in 0..100 {
+                second = ask().await;
+                if second.starts_with("HTTP/1.1 404") {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+            assert!(second.starts_with("HTTP/1.1 404"), "{second}");
+        });
     }
 }

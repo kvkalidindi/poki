@@ -10,6 +10,15 @@ Build numbers correspond to the GitHub Actions run number or commit count of the
 
 ## [Unreleased]
 
+### Security
+- Poki Setup no longer follows links inside an IPA while unpacking it: an archive whose entries run through a link, or whose link points outside the unpacked folder, is refused.
+- The pairing record Poki Setup offers by QR code is served once; later requests for it are refused.
+- Payments and deletions labelled in Japanese, Korean, Spanish, Turkish, German or French now wait for your confirmation, as English and Chinese ones do.
+- The installer keeps its state folder, run record, diagnostics and helper log readable by your account only.
+- The voice bridge stops keeping a request body once it passes the size limit.
+- Release workflows read signing and catalog secrets only for release tags and `main`, and pass workflow inputs to scripts through the environment.
+- SECURITY.md now lists what Poki protects and its known limits, including the unencrypted computer-to-phone link over Wi-Fi.
+
 ## [0.5.5] - 2026-12-18
 
 Build 3047. Poki Setup 0.2.11.

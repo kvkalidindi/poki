@@ -30,7 +30,7 @@ Install Poki on my iPhone from https://github.com/JosssphZhou/poki
 
 ## What Poki is
 
-Poki is an open-source iPhone agent that operates your entire iPhone for you. The Poki app runs directly on your iPhone, reads the screen, and taps, types, and scrolls inside real apps using your own model account. You choose how it asks for permission; payments, deletions, and Wallet actions always stop for your confirmation.
+Poki is an open-source iPhone agent that operates your entire iPhone for you. The Poki app runs directly on your iPhone, reads the screen, and taps, types, and scrolls inside real apps using your own model account. You choose how it asks for permission; Wallet actions, and payments and deletions Poki recognises on screen, always stop for your confirmation (see [SECURITY.md](SECURITY.md#what-poki-protects-and-what-it-does-not) for the languages covered and the limits).
 
 <p align="center">
   <img src="docs/images/poki-order-demo.gif" width="280" alt="Poki orders on Uber Eats by itself">
@@ -89,6 +89,10 @@ To build and sign the iPhone app with Xcode, use the [source install prompt for 
 
 - Full installation, updating, FAQ, known issues, and roadmap: [Poki iPhone App Guide](docs/iphone-guide.md)
 - Changelog and version history: [CHANGELOG.md](CHANGELOG.md)
+
+## Security
+
+Poki controls a real iPhone and sends what is on its screen to the model service you choose. Connect the computer by USB or on Wi-Fi you control: the computer-to-phone link over Wi-Fi, Poki CLI and the voice bridge are not encrypted. [SECURITY.md](SECURITY.md) lists what is protected, what is not, and how to report a vulnerability.
 
 ## Community
 

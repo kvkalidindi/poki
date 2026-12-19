@@ -144,9 +144,11 @@ jobs:
           build/start-wda.sh || { tail -50 build/wda.log; exit 1; }
       - name: Scorecard
         working-directory: build/core/native/ios/PokiCore
+        env:
+          HUMANIZE: ${{ inputs.humanize || 'on' }}
         run: |
           set -o pipefail
-          POKI_HUMANIZE="${{ inputs.humanize || 'on' }}" POKI_PICTURES="$GITHUB_WORKSPACE/build/gym-pictures" POKI_WDA_START="$GITHUB_WORKSPACE/build/start-wda.sh" \
+          POKI_HUMANIZE="$HUMANIZE" POKI_PICTURES="$GITHUB_WORKSPACE/build/gym-pictures" POKI_WDA_START="$GITHUB_WORKSPACE/build/start-wda.sh" \
             swift run -c release poki-gym-check 2>&1 | tee "$GITHUB_WORKSPACE/build/gym-scorecard.txt"
       - name: Summary
         if: always()
@@ -219,6 +221,8 @@ jobs:
           xcrun simctl install "$UDID" build/PokiGym.app
           xcrun simctl install "$UDID" build/sim/Build/Products/Debug-iphonesimulator/Poki.app
       - name: Scorecard inside Poki (in-process path)
+        env:
+          HUMANIZE: ${{ inputs.humanize || 'on' }}
         run: |
           set -o pipefail
           # The in-process session needs the simulator platform's frameworks in the app's process
@@ -228,7 +232,7 @@ jobs:
           export SIMCTL_CHILD_DYLD_FRAMEWORK_PATH="$X/Library/Frameworks:$X/Library/PrivateFrameworks"
           export SIMCTL_CHILD_DYLD_LIBRARY_PATH="$X/usr/lib"
           # Shaped or plain touches (PokiCore reads POKI_HUMANIZE; the workflow's input, on by default).
-          export SIMCTL_CHILD_POKI_HUMANIZE="${{ inputs.humanize || 'on' }}"
+          export SIMCTL_CHILD_POKI_HUMANIZE="$HUMANIZE"
           echo "XCTest files in the simulator platform:"; find "$X/Library/Frameworks" "$X/Library/PrivateFrameworks" "$X/usr/lib" -maxdepth 1 \( -name 'XC*' -o -name 'lib_Testing*' \) 2>/dev/null
           xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "Poki" AND (eventMessage BEGINSWITH "PokiGym" OR eventMessage BEGINSWITH "PokiInProcess")' > build/gym-inprocess.log 2>&1 &
           LOGPID=$!

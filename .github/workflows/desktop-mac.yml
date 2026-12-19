@@ -41,11 +41,14 @@ jobs:
           swift --version
           sw_vers
       # Developer ID signing and notarization, when the repository has the secrets (see
-      # desktop/mac/README.md). Without them the app is signed ad hoc, as before.
+      # desktop/mac/README.md). Without them the app is signed ad hoc, as before. The secrets are read
+      # only for a release tag or main, so a run dispatched from another branch signs ad hoc. This
+      # expression is not a boundary against someone who can edit this file: keep the secrets in a
+      # protected environment as well.
       - name: Developer ID certificate
         env:
-          P12: ${{ secrets.MACOS_CERT_P12 }}
-          P12_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          P12: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.MACOS_CERT_P12 || '' }}
+          P12_PASSWORD: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.MACOS_CERT_PASSWORD || '' }}
         run: |
           if [ -z "$P12" ]; then echo "No MACOS_CERT_P12 secret: signing ad hoc."; exit 0; fi
           KC="$RUNNER_TEMP/poki-sign.keychain-db"
@@ -70,11 +73,11 @@ jobs:
         run: desktop/mac/scripts/check-universal.sh dist/*.dmg
       - name: Notarize
         env:
-          KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
-          ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
-          KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
-          APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
-          APP_PASSWORD: ${{ secrets.NOTARY_APP_PASSWORD }}
+          KEY_ID: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.NOTARY_KEY_ID || '' }}
+          ISSUER: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.NOTARY_ISSUER_ID || '' }}
+          KEY_P8: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.NOTARY_KEY_P8 || '' }}
+          APPLE_ID: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.NOTARY_APPLE_ID || '' }}
+          APP_PASSWORD: ${{ (startsWith(github.ref, 'refs/tags/desktop-v') || github.ref == 'refs/heads/main') && secrets.NOTARY_APP_PASSWORD || '' }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           if [ -z "${MAC_SIGN_IDENTITY:-}" ]; then echo "Signed ad hoc: nothing to notarize."; exit 0; fi

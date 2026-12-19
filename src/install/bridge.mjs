@@ -20,7 +20,7 @@ export class Bridge {
   static start(path, { env = {}, logFile, readyMs = 20000 } = {}) {
     const script = /\.m?js$/.test(path);
     const child = spawn(script ? process.execPath : path, script ? [path] : [], { env: { ...process.env, ...env }, stdio: ['pipe', 'pipe', 'pipe'] });
-    if (logFile) child.stderr.pipe(createWriteStream(logFile, { flags: 'a' }));
+    if (logFile) child.stderr.pipe(createWriteStream(logFile, { flags: 'a', mode: 0o600 }));
     else child.stderr.resume();
     const bridge = new Bridge(child);
     return new Promise((resolve, reject) => {
